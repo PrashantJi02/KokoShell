@@ -127,6 +127,14 @@ At `English >`, try `where is the file report.txt in Documents?` to see its veri
 
 Use a model with strict structured outputs. A proposal must be a single printable ASCII line of at most 512 characters. This limits non-English filenames. Incomplete, refused, ambiguous or malformed replies are rejected. Ctrl-C cancels local review. An already submitted remote request may finish before the next request can be handled.
 
+## Troubleshooting a rejected plan
+
+If you see **“Rejected the proposal. Expected short, printable ASCII text.”**, KokoShell stopped before running anything. This check applies to the AI's reply. Even a short question can produce a reply that is too long or contains line breaks or curly quotes.
+
+- Try one request at a time. Include the exact names and locations and ask for a short explanation in plain text. Review the new preview before typing `run`.
+- For a Git patch check, you can skip the AI service entirely. Type `/quit` at the English prompt, reopen **Start KokoShell.command**, and press Enter for offline mode. Try `Check ~/Downloads/update.patch against ~/my-project` with your own paths.
+- Look for **Read-only Git check** and `apply --check`. If the paths look wrong, press Enter to cancel. A rejected plan tells you nothing about whether a patch fits.
+
 ## Verify offline
 
 ```sh
