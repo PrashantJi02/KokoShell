@@ -1,0 +1,21 @@
+#!/bin/bash -p
+# Prompt in a fresh shell. Keep the caller's directory and avoid command-line secrets.
+set +x
+if [[ $# != 1 || ( $1 != groq && $1 != openai ) || ! -t 0 || ! -t 1 ]]; then
+    printf '%s\n' 'Usage in Terminal: with-key groq  or  with-key openai' >&2
+    exit 2
+fi
+unset OPENAI_API_KEY GROQ_API_KEY
+if [[ $1 == groq ]]; then
+    variable=GROQ_API_KEY
+else
+    variable=OPENAI_API_KEY
+fi
+IFS= read -r -s -p "Existing $variable (hidden) > " "$variable" || exit 1
+printf '\n'
+if [[ -z ${!variable} ]]; then
+    printf '%s\n' 'No key entered. Cancelled.' >&2
+    exit 1
+fi
+export "$variable"
+exec "${0%/*}/koko.py" --provider "$1"

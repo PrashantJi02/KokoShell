@@ -1,0 +1,41 @@
+KokoShell for Mac  |  Try it in a minute
+
+You need a Mac with Python 3.9 or later. Terminal is included with macOS.
+WezTerm is optional. Git is needed for patch checks. Nothing is installed.
+
+1. Double-click the ZIP in Finder to extract it. Keep the folder together.
+2. In that folder, double-click Start KokoShell.command.
+3. Press Enter to try offline. At English > type this question.
+
+   Where is ./README.md?
+
+   You should see the full path to the README included in this folder.
+   Next, type this.
+
+   Reveal it in Finder
+
+   Check the proposed command. Press Enter to cancel, or type run to
+   show the file in Finder. Type /quit to finish.
+
+Want AI? Open the launcher again and choose 2 for Groq or 3 for OpenAI.
+Use your own existing API key only at the hidden key prompt. You won't see
+the key as you paste it. Press Enter. API usage may cost money.
+
+Try asking "Show me how much free storage I have on my Mac".
+To test just the preview, press Enter when asked to approve.
+
+Keep it safe
+
+* English requests in AI mode go to the selected provider, including
+  any names and paths you type. Never put keys or private data in a request.
+* This is a real terminal on your Mac. Approving a command can change
+  your files. AI explanations can be wrong. If unsure, press Enter to cancel.
+* /bash switches to direct commands that run immediately without approval.
+  Type koko at the Bash prompt to return to English.
+* If a plan is rejected because of its text, nothing ran. Try a shorter
+  request. Built-in path lookups and Git patch checks also work offline.
+
+This is an unsigned test copy with source code. macOS may ask you to
+review it or block the launcher. Only run code from a source you trust.
+If you already use Terminal, you can run ./koko.py from the extracted
+folder. See README.md for more options and offline test instructions.
